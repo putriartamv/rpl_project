@@ -1,0 +1,18 @@
+{% extends 'mahasiswa/base.html' %}
+{% block content %}
+<h2>Tambah Mahasiswa</h2>
+{% if error %}
+<p style="color:red;">{{ error }}</p>
+{% endif %}
+<form method="post">
+  {% csrf_token %}
+  NIM: <input type="text" name="nim"><br>
+  Nama: <input type="text" name="nama"><br>
+  Program Studi: <input type="text" name="programstudi"><br>
+  Alamat: <input type="text" name="alamat"><br>
+  Angkatan: <input type="text" name="angkatan"><br>
+  <button type="submit">Simpan</button>
+  <a href="{% url 'daftar_mahasiswa' %}">
+    <button type="button">Kembali</button></a>
+</form>
+{% endblock %}

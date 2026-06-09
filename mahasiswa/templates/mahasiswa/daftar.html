@@ -1,0 +1,58 @@
+{% extends 'mahasiswa/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<h2>Daftar Mahasiswa</h2>
+
+<div class="top-bar">
+    <div>
+        Selamat datang, <strong>{{ user.username }}</strong>
+    </div>
+
+    <div class="right">
+        <a href="{% url 'tambah_mahasiswa' %}" class="btn btn-add">
+            + Tambah Mahasiswa
+        </a>
+
+        <a href="{% url 'logout' %}" class="btn btn-logout">
+            Logout
+        </a>
+    </div>
+</div>
+
+<table border="1">
+  <tr>
+    <th>NIM</th>
+    <th>Nama</th>
+    <th>Program Studi</th>
+    <th>Alamat</th>
+    <th>Angkatan</th>
+    <th>Aksi</th>
+  </tr>
+
+  {% for mhs in mahasiswas %}
+  <tr>
+    <td>{{ mhs.nim }}</td>
+    <td>{{ mhs.nama }}</td>
+    <td>{{ mhs.programstudi }}</td>
+    <td>{{ mhs.alamat }}</td>
+    <td>{{ mhs.angkatan }}</td>
+    <td>
+    <a href="{% url 'edit_mahasiswa' mhs.id %}" class="action-edit">
+        Edit
+    </a>
+    |
+    <a href="{% url 'hapus_mahasiswa' mhs.id %}" class="action-delete">
+        Hapus
+    </a>
+    </td>
+  </tr>
+  {% empty %}
+  <tr>
+    <td colspan="6">Belum ada data.</td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% endblock %}
